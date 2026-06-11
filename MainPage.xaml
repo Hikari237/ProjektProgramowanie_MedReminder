@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LekPrzypominajka"
+             x:Class="LekPrzypominajka.MainPage"
+             BackgroundColor="black"
+             Title="Kalendarz">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="18" RowSpacing="14">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+            <Button Text="&lt;"
+                    FontSize="24"
+                    WidthRequest="44"
+                    HeightRequest="44"
+                    CornerRadius="22"
+                    BackgroundColor="#FFFFFF"
+                    TextColor="#26312F"
+                    Clicked="OnPreviousMonthClicked" />
+            <Label x:Name="MonthLabel"
+                   Grid.Column="1"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="Beige"
+                   VerticalTextAlignment="Center"
+                   HorizontalTextAlignment="Center" />
+            <Button Text="+"
+                    Grid.Column="3"
+                    FontSize="24"
+                    WidthRequest="44"
+                    HeightRequest="44"
+                    CornerRadius="22"
+                    BackgroundColor="#2E7D6B"
+                    TextColor="White"
+                    Clicked="OnAddClicked" />
+            <Button Text="&gt;"
+                    Grid.Column="2"
+                    FontSize="24"
+                    WidthRequest="44"
+                    HeightRequest="44"
+                    CornerRadius="22"
+                    BackgroundColor="#FFFFFF"
+                    TextColor="#26312F"
+                    Clicked="OnNextMonthClicked" />
+        </Grid>
+
+        <Grid x:Name="WeekHeaderGrid"
+              Grid.Row="1"
+              ColumnDefinitions="*,*,*,*,*,*,*"
+              ColumnSpacing="6" />
+
+        <Grid Grid.Row="2"
+              RowDefinitions="Auto,*"
+              RowSpacing="14">
+            <Grid x:Name="CalendarGrid"
+                  RowDefinitions="52,52,52,52,52,52"
+                  ColumnDefinitions="*,*,*,*,*,*,*"
+                  RowSpacing="6"
+                  ColumnSpacing="6" />
+
+            <Border Grid.Row="1"
+                    BackgroundColor="Lavender"
+                    StrokeThickness="0"
+                    Padding="14">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <Label x:Name="SelectedDateLabel"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="#26312F" />
+                    <CollectionView x:Name="ReminderList"
+                                    Grid.Row="1"
+                                    BackgroundColor="Lavender"
+                                    SelectionMode="None"
+                                    EmptyView="Brak przypomnień na ten dzień."
+                                    >
+                                    
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="local:ReminderItem">
+                                <Grid ColumnDefinitions="44,*,Auto,Auto" Padding="0,8" ColumnSpacing="8">
+                                    <Label Text="{Binding Emoji}"
+                                           FontSize="26"
+                                           VerticalTextAlignment="Center"
+                                           HorizontalTextAlignment="Center" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                        <Label Text="{Binding Title}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#26312F" />
+                                        <Label Text="{Binding DisplayDate}"
+                                               FontSize="13"
+                                               TextColor="Black" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2"
+                                           Text="{Binding TimeText}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="black"
+                                           VerticalTextAlignment="Center" />
+                                    <HorizontalStackLayout Grid.Column="3" Spacing="6">
+                                        <Button Text="Edytuj"
+                                                Padding="8,4"
+                                                FontSize="12"
+                                                BackgroundColor="#2E7D6B"
+                                                TextColor="Lavender"
+                                                CommandParameter="{Binding .}"
+                                                Clicked="OnEditReminderClicked" />
+                                        <Button Text="Usuń"
+                                                Padding="8,4"
+                                                FontSize="12"
+                                                BackgroundColor="PaleVioletRed"
+                                                TextColor="Lavender"
+                                                CommandParameter="{Binding .}"
+                                                Clicked="OnDeleteReminderClicked" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>
+
